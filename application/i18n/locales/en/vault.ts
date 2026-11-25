@@ -421,6 +421,8 @@ export const enVaultMessages: Messages = {
   'sftp.encoding.auto': 'Auto',
   'sftp.encoding.utf8': 'UTF-8',
   'sftp.encoding.gb18030': 'GB18030',
+  'sftp.goBack': 'Go back',
+  'sftp.goForward': 'Go forward',
   'sftp.goHome': 'Go to home',
   'sftp.goRoot': 'Go to root',
   'sftp.folderName': 'Folder name',
@@ -491,6 +493,9 @@ export const enVaultMessages: Messages = {
 
   // SFTP File Opener
   'sftp.context.copyPath': 'Copy file path',
+  'sftp.context.insertPathToTerminal': 'Insert path into terminal',
+  'sftp.context.cdInTerminal': 'Open in terminal (cd)',
+  'sftp.terminal.insertBlockedUnsafeQuote': 'Cannot insert path while the terminal cursor is inside an unclosed quote or escape',
   'sftp.context.openWithDefault': 'Open with system default',
   'sftp.context.openWith': 'Open with...',
   'sftp.context.edit': 'Edit',
@@ -1004,6 +1009,8 @@ export const enVaultMessages: Messages = {
   'localShell.field.shellResolved': 'Runs {command}',
   'localShell.field.startDir': 'Start directory',
   'localShell.field.startDirPlaceholder': 'Inherit global start directory (home if unset)',
+  'localShell.field.startupCommandPlaceholder': 'Command to run after shell starts (e.g. npm run dev)',
+  'localShell.field.startupCommandDesc': 'Runs automatically after the local shell starts in the configured directory.',
   'localShell.saveAndConnect': 'Save & Connect',
 
   'hostDetails.plugin.title': 'Plugin connection',

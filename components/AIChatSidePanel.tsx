@@ -320,6 +320,7 @@ const AIChatSidePanelActive: React.FC<AIChatSidePanelProps> = ({
   commandTimeout,
   responseIdleTimeout,
   maxIterations = 20,
+  toolOutputMaxChars,
   webSearchConfig,
   quickMessages = [],
   scopeType,
@@ -328,6 +329,7 @@ const AIChatSidePanelActive: React.FC<AIChatSidePanelProps> = ({
   scopeLabel,
   focusedSessionId,
   onSetWorkspaceAnchorChat,
+  onFocusAIScopeTarget,
   workspaces = [],
   terminalSessions = [],
   appTerminalSessions,
@@ -1959,6 +1961,7 @@ const AIChatSidePanelActive: React.FC<AIChatSidePanelProps> = ({
           commandBlocklist,
           commandTimeout,
           responseIdleTimeout,
+          toolOutputMaxChars,
           terminalSessions,
           webSearchConfig,
           getExecutorContext: () => buildExecutorContextForScope(toolScope),
@@ -1982,7 +1985,7 @@ const AIChatSidePanelActive: React.FC<AIChatSidePanelProps> = ({
     setStreamingForScope,
     sendToExternalAgent, sendToCattyAgent, reportStreamError, autoTitleSession, t,
     abortControllersRef, terminalSessions, defaultTargetSession, providers, selectedAgentModel, updateSessionExternalSessionId,
-    scopeType, scopeTargetId, scopeHostIds, scopeLabel, commandBlocklist, commandTimeout, responseIdleTimeout, webSearchConfig, buildExecutorContextForScope,
+    scopeType, scopeTargetId, scopeHostIds, scopeLabel, commandBlocklist, commandTimeout, responseIdleTimeout, toolOutputMaxChars, webSearchConfig, buildExecutorContextForScope,
     toolIntegrationMode,
     clearScopeDraft, showScopeSessionView, setActiveSessionId,
     flushDraftText, currentAgentConfig, buildExternalAgentRuntimeModelTarget,
@@ -2026,6 +2029,7 @@ const AIChatSidePanelActive: React.FC<AIChatSidePanelProps> = ({
           commandBlocklist,
           commandTimeout,
           responseIdleTimeout,
+          toolOutputMaxChars,
           terminalSessions,
           webSearchConfig,
           getExecutorContext: () => buildExecutorContextForScope({
@@ -2051,6 +2055,7 @@ const AIChatSidePanelActive: React.FC<AIChatSidePanelProps> = ({
     commandBlocklist,
     commandTimeout,
     responseIdleTimeout,
+    toolOutputMaxChars,
     currentAgentId,
     effectiveActiveModelId,
     effectiveActiveProvider,
@@ -2318,6 +2323,17 @@ const AIChatSidePanelActive: React.FC<AIChatSidePanelProps> = ({
     workspaces,
   ]);
 
+  const handleManagerFocusScope = useCallback((target: {
+    type: 'terminal' | 'workspace';
+    targetId: string;
+  }): boolean => {
+    const focused = onFocusAIScopeTarget?.(target) ?? false;
+    if (focused) {
+      setShowHistory(false);
+    }
+    return focused;
+  }, [onFocusAIScopeTarget]);
+
   const handleManagerRebind = useCallback(async (sessionId: string, target: GlobalManagerScopeTarget) => {
     if (!rebindSessionScope) return;
     // A rebinding while a turn streams into the chat corrupts streaming state
@@ -2393,6 +2409,7 @@ const AIChatSidePanelActive: React.FC<AIChatSidePanelProps> = ({
       externalAgents={externalAgents}
       rebindTargets={managerRebindTargets}
       onSelect={(sessionId) => { void handleManagerActivate(sessionId); }}
+      onFocusScope={onFocusAIScopeTarget ? handleManagerFocusScope : undefined}
       onRebind={handleManagerRebind}
       onRename={handleRenameSession}
       onDelete={(sessionId) => { void handleManagerDelete(sessionId); }}
@@ -2410,10 +2427,12 @@ const AIChatSidePanelActive: React.FC<AIChatSidePanelProps> = ({
     externalAgents,
     managerRebindTargets,
     handleManagerActivate,
+    handleManagerFocusScope,
     handleManagerRebind,
     handleRenameSession,
     handleManagerDelete,
     handleManagerExport,
+    onFocusAIScopeTarget,
   ]);
 
   const handleAgentChange = useCallback((agentId: string) => {
@@ -2592,6 +2611,7 @@ const AI_CHAT_SIDE_PANEL_AI_STATE_KEYS = [
   'commandTimeout',
   'responseIdleTimeout',
   'maxIterations',
+  'toolOutputMaxChars',
   'webSearchConfig',
   'quickMessages',
 ] as const satisfies readonly (keyof AIChatSidePanelProps)[];
@@ -2627,6 +2647,7 @@ export function aiChatSidePanelPropsAreEqual(
   if (prev.onOpenVaultHost !== next.onOpenVaultHost) return false;
   if (prev.onOpenVaultSnippet !== next.onOpenVaultSnippet) return false;
   if (prev.onOpenVaultSection !== next.onOpenVaultSection) return false;
+  if (prev.onFocusAIScopeTarget !== next.onFocusAIScopeTarget) return false;
 
   const scopeKey = `${prev.scopeType}:${prev.scopeTargetId ?? ''}`;
   if (

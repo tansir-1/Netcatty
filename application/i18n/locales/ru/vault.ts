@@ -464,6 +464,8 @@ export const ruVaultMessages: Messages = {
   'sftp.encoding.auto': 'Авто',
   'sftp.encoding.utf8': 'UTF-8',
   'sftp.encoding.gb18030': 'GB18030',
+  'sftp.goBack': 'Назад',
+  'sftp.goForward': 'Вперёд',
   'sftp.goHome': 'Перейти в домашний каталог',
   'sftp.goRoot': 'Перейти в корень',
   'sftp.folderName': 'Имя папки',
@@ -534,6 +536,9 @@ export const ruVaultMessages: Messages = {
 
   // SFTP File Opener
   'sftp.context.copyPath': 'Копировать путь к файлу',
+  'sftp.context.insertPathToTerminal': 'Вставить путь в терминал',
+  'sftp.context.cdInTerminal': 'Открыть в терминале (cd)',
+  'sftp.terminal.insertBlockedUnsafeQuote': 'Невозможно вставить путь, пока курсор терминала находится внутри незакрытых кавычек или экранирования',
   'sftp.context.openWithDefault': 'Открыть в системном приложении',
   'sftp.context.openWith': 'Открыть с помощью...',
   'sftp.context.edit': 'Редактировать',
@@ -1042,6 +1047,8 @@ export const ruVaultMessages: Messages = {
   'localShell.field.shellResolved': 'Запускает {command}',
   'localShell.field.startDir': 'Начальный каталог',
   'localShell.field.startDirPlaceholder': 'Использовать общий начальный каталог (иначе домашний)',
+  'localShell.field.startupCommandPlaceholder': 'Команда после запуска оболочки (например, npm run dev)',
+  'localShell.field.startupCommandDesc': 'Выполняется автоматически после запуска локальной оболочки в указанном каталоге.',
   'localShell.saveAndConnect': 'Сохранить и открыть',
 
   'hostDetails.plugin.title': 'Подключение плагина',
