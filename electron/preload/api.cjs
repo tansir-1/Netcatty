@@ -533,6 +533,8 @@ function createPreloadApi(ctx) {
     ipcRenderer.invoke('netcatty:local:sessionDirectory', { sessionId, operation, path }),
   readLocalSessionGitHead: (sessionId, cwd) =>
     ipcRenderer.invoke("netcatty:local:gitHead", { sessionId, cwd }),
+  listLocalSessionGitBranches: (sessionId, cwd, worktreeRoot) =>
+    ipcRenderer.invoke("netcatty:local:gitBranch", { sessionId, cwd, worktreeRoot }),
   getSessionRemoteInfo: async (sessionId) => {
     return ipcRenderer.invoke("netcatty:ssh:remoteInfo", { sessionId });
   },
@@ -2290,7 +2292,7 @@ function createPreloadApi(ctx) {
     return ipcRenderer.invoke("netcatty:ai:vault-agent:response", { requestId, result });
   },
   // SDK external agent streaming
-  aiSdkAgentStream: async (requestId, chatSessionId, sdkBackend, prompt, cwd, providerId, model, existingSessionId, historyMessages, images, toolIntegrationMode, defaultTargetSession, userSkillsContext, agentEnv, agentCommand, codexRuntime, permissionMode, codebuddyOptions) => {
+  aiSdkAgentStream: async (requestId, chatSessionId, sdkBackend, prompt, cwd, providerId, model, existingSessionId, historyMessages, images, toolIntegrationMode, defaultTargetSession, userSkillsContext, agentEnv, agentCommand, codexRuntime, permissionMode, codebuddyOptions, chooseGrokMode) => {
     const advanced = codebuddyOptions && typeof codebuddyOptions === "object"
       ? {
           effort: codebuddyOptions.effort,
@@ -2320,6 +2322,7 @@ function createPreloadApi(ctx) {
       agentCommand,
       codexRuntime,
       permissionMode,
+      ...(chooseGrokMode === true ? { chooseGrokMode: true } : {}),
       ...advanced,
     });
   },
